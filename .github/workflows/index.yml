@@ -27,7 +27,7 @@ jobs:
         run: node --test tests/magpie.test.mjs
       - name: Rebuild index.json with the official builder
         env:
-          BUILDER_SHA256: 9816c1d6436043c66c0946b1bbd3489a0d089fd1522b959d3d66e754131c67d5
+          BUILDER_SHA256: 3761710e275b80f388722581c030a317f7f40cd143222d9379e8aa807c9909a5
         run: |
           curl -fsS https://metrix.bar/dashboards/build.js -o "$RUNNER_TEMP/build.js"
           echo "$BUILDER_SHA256  $RUNNER_TEMP/build.js" | sha256sum -c -
