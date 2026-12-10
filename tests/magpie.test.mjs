@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import vm from 'node:vm';
 
-const bar = await readFile(new URL('../magpie/magpie.bar', import.meta.url), 'utf8');
+const dashboardBytes = await readFile(new URL('../magpie/magpie.bar', import.meta.url));
+const bar = dashboardBytes.toString('utf8');
 const script = bar.match(/<script\b[^>]*><!\[CDATA\[([\s\S]*?)\]\]><\/script>/)[1]
   .replace('export default {', 'globalThis.dashboard = {');
 
@@ -217,4 +219,23 @@ test('supports hiding individual quota cards, windows, and agents', async () => 
   assert.match(panelJson, /2 hidden/);
   assert.match(panelJson, /1 hidden/);
   assert.doesNotMatch(panelJson, /c@d\.test/);
+});
+
+test('registry and both direct-install guides match the exact Magpie dashboard bytes', async () => {
+  const digest = createHash('sha256').update(dashboardBytes).digest('hex');
+  const registry = JSON.parse(await readFile(new URL('../index.json', import.meta.url), 'utf8'));
+  const entry = registry.dashboards.find(dashboard => dashboard.id === 'magpie');
+  assert.equal(entry?.sha256, digest, 'index.json: rebuild the registry from magpie.bar');
+
+  for (const guide of ['README.md', 'README.zh-CN.md']) {
+    const text = await readFile(new URL(`../magpie/${guide}`, import.meta.url), 'utf8');
+    const directLinks = text.match(/metrixbar:\/\/install\?[^\s<>`"')]+/g) ?? [];
+    assert.equal(directLinks.length, 1, `${guide}: expected exactly one direct-install URI`);
+    const install = new URL(directLinks[0]);
+    assert.deepEqual(install.searchParams.getAll('url'), [
+      'https://raw.githubusercontent.com/thedavidweng/metrix-bar/main/magpie/magpie.bar',
+    ], `${guide}: direct-install URI must target the published Magpie file`);
+    assert.deepEqual(install.searchParams.getAll('sha256'), [digest],
+      `${guide}: direct-install checksum must match magpie.bar`);
+  }
 });
