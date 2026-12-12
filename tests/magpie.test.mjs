@@ -239,3 +239,24 @@ test('registry and both direct-install guides match the exact Magpie dashboard b
       `${guide}: direct-install checksum must match magpie.bar`);
   }
 });
+
+test('the optional panel shortcut follows settings and releases on stop', async () => {
+  const { dashboard, context } = worker();
+  const calls = [];
+  Object.assign(context.$metrix, {
+    registerShortcut: key => calls.push(['register', key]),
+    unregisterShortcut: key => calls.push(['release', key]),
+    panel: { open: () => calls.push(['open']) },
+  });
+  const schedule = panelShortcut => dashboard.scheduled({ inputs: { ...inputs, panelShortcut } });
+  await schedule('');
+  await schedule('Ctrl+K');
+  await schedule('Ctrl+K');
+  await dashboard.event('shortcut', { accelerator: 'Ctrl+K' });
+  await schedule('Ctrl+L');
+  await dashboard.event('lifecycle', { type: 'stop' });
+  assert.deepEqual(calls, [
+    ['register', 'Ctrl+K'], ['open'], ['release', 'Ctrl+K'],
+    ['register', 'Ctrl+L'], ['release', 'Ctrl+L'],
+  ]);
+});
