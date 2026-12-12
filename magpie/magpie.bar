@@ -3,7 +3,7 @@
      notch="true"
      min-app-version="0.2.0"
      category="ai"
-     version="1.3.0"
+     version="1.4.1"
      description="Control magpie on this computer or a server from the menu bar: switch agents' models, connect agents, and watch allowances."
      license="AGPL-3.0-only"
      homepage="https://github.com/yetone/magpie"
@@ -1108,16 +1108,16 @@ function AgentRow(a, orderIds) {
   if (ctx.length) ctx.push({ separator: true });
   ctx.push({ label: t(isHidden ? "Show in overview" : "Hide from overview"), onClick: () => toggleSetItem("magpie:hiddenAgents", hiddenAgents, a.id) });
   const head = h("Row", {
-    key: "head:" + a.id, height: 36, gap: 10, padding: [0, 12], alignItems: "center", fillWidth: true, radius: 9, cursor: "pointer",
-    background: open ? "surfaceHover" : "#00000000", hover: { background: "surfaceHover" }, pressed: { background: "surfacePressed" },
+    key: "head:" + a.id, height: 34, gap: 8, padding: [0, 8], alignItems: "center", fillWidth: true, radius: 7, cursor: "pointer",
+    hover: { background: "surfaceHover" }, pressed: { background: "surfacePressed" },
     tooltip: a.path || a.name, label: a.name,
     contextMenu: ctx.length ? ctx : undefined,
     onClick: () => { openAgent = open ? "" : a.id; $metrix.invalidate(); },
   },
-    Logo(a.icon, 18),
+    Logo(a.icon, 16),
     TX(a.name, { fontSize: 13, fontWeight: 500, singleLine: true, shrink: 0, maxWidth: 150 }),
     h("Spacer"),
-    TX(summary, { fontSize: 12, textColor: model && model.value ? "textMuted" : "textMuted", singleLine: true, shrink: 1, minWidth: 0, textAlign: "end" }),
+    open && model?.options?.length ? null : TX(summary, { fontSize: 12, textColor: "textMuted", singleLine: true, shrink: 1, minWidth: 0, textAlign: "end" }),
     Glyph("chev", 10, "textMuted", { transform: { rotate: open ? 0 : -90 }, transition: { duration: 200, ease: "easeInOut" } }));
   if (!open) return h("Column", { key: a.id, fillWidth: true }, head);
   return h("Column", { key: a.id, fillWidth: true, radius: 9, background: "surfaceHover" }, head, AgentBody(a));
@@ -1131,7 +1131,7 @@ function AgentBody(a) {
   const rows = [
     h("Row", { key: "st", gap: 8, alignItems: "center", fillWidth: true },
       h("Box", { width: 6, height: 6, radius: 3, background: TONE[st.tone], shrink: 0 }),
-      TX(st.text, { fontSize: 11.5, textColor: "textMuted", grow: 1, shrink: 1, minWidth: 0, singleLine: true, tooltip: st.text }),
+      TX(st.text, { fontSize: 11.5, textColor: "textMuted", grow: 1, shrink: 1, minWidth: 0, maxLines: 2, tooltip: st.text }),
       busy ? h("Spinner", { size: 12 }) : null,
       a.cliMissing && !a.wired ? null : h("Switch", { value: !!a.wired, disabled: busy, label: a.wired ? t("Disconnect") : t("Connect"), onChange: on => toggleWired(a, on) })),
   ];
@@ -1149,11 +1149,11 @@ function AgentBody(a) {
       onChange: v => v !== effort.value && setField(a, effort, v),
     })));
   }
-  return h("Column", { key: "body", gap: 8, padding: [2, 12, 12, 40], fillWidth: true }, rows);
+  return h("Column", { key: "body", gap: 8, padding: [0, 8, 10, 8], fillWidth: true }, rows);
 }
 const FieldRow = (k, label, control) =>
   h("Row", { key: k, gap: 8, alignItems: "center", fillWidth: true },
-    TX(label, { key: k + "-label", fontSize: 11, textColor: "textMuted", width: 56, singleLine: true, shrink: 0 }), control);
+    TX(label, { key: k + "-label", fontSize: 11, textColor: "textMuted", width: 92, singleLine: true, shrink: 0 }), control);
 
 function filteredAgents(list) {
   if (inputs.agentFilter === "wired") return list.filter(a => a.wired);
@@ -1170,7 +1170,7 @@ function AgentsSection() {
   const shown = fold ? wired.concat(rest.filter(a => a.id === openAgent)) : list;
   const hidden = list.length - shown.length;
   return h("Column", { key: "agents", gap: 4, fillWidth: true },
-    SectionHead(t("Agents"), list.length),
+    SectionHead(t("Agents"), { count: list.length }),
     list.length ? h("Column", { gap: 1, fillWidth: true }, shown.map(a => AgentRow(a, orderIds))) : Empty(t("No agents found")),
     hidden > 0 || showAllAgents && list.length > 6 ? h("Row", {
       padding: [6, 12], radius: 8, cursor: "pointer", hover: { background: "surfaceHover" },
@@ -1217,7 +1217,7 @@ function resetSay(ws) {
     return i ? (w.pool && pooled(ws) ? String(w.pool).split(/[\s&]/)[0] + " " : "") + shortWindow(w) + " " + resetClock(at) : t("Resets {when}", { when: resetClock(at) });
   }).join(" · ");
 }
-function QuotaCard(q, i, logo, orderIds) {
+function QuotaCard(q, i, logo, orderIds, panel = false) {
   const who = q.alias || q.user || q.name;
   const rawAll = rawWindowsOf(q), all = rawAll.filter(w => !hiddenWindows.has(windowId(q, w))), pools = pooled(all);
   const ws = all.slice(0, pools ? 4 : 3);
@@ -1245,25 +1245,27 @@ function QuotaCard(q, i, logo, orderIds) {
     }
   }
   return h("Row", {
-    key: q.provider + ":" + (q.user || "") + ":" + i, gap: 10, padding: [10, 12], radius: 11, background: "surfaceHover", alignItems: "center", fillWidth: true,
+    key: q.provider + ":" + (q.user || "") + ":" + i, gap: 10, alignItems: "center", fillWidth: true,
+    ...(panel ? { padding: [5, 8, 5, logo || ws.length > 2 ? 8 : 32], radius: 7, hover: { background: "surfaceHover" } }
+      : { padding: [10, 12], radius: 11, background: "surfaceHover" }),
     tooltip: tip, contextMenu: ctx,
     opacity: q.asOf ? 0.7 : 1,
   },
     logo ? Logo(q.icon, 16) : null,
     h("Column", { gap: 3, grow: 1, shrink: 1, minWidth: 0 },
       AccountName(q, who),
-      line ? TX(line, Object.assign({ fontSize: 11, textColor: lineColor, lineHeight: 1.3 }, q.error ? { maxLines: 2 } : { singleLine: true })) : null),
+      line ? TX(line, Object.assign({ fontSize: 11, textColor: lineColor, lineHeight: 1.3 }, panel || q.error ? { maxLines: 2 } : { singleLine: true })) : null),
     right);
 }
 function AllowanceGroup(g, orderIds) {
   // a lone card that is the provider itself (a balance) carries its own logo, no heading
-  if (g.cards.length === 1 && !(g.cards[0].alias || g.cards[0].user)) return QuotaCard(g.cards[0], 0, true, orderIds);
-  return h("Column", { key: g.provider, gap: 6, fillWidth: true },
-    h("Row", { gap: 8, alignItems: "center", padding: [2, 2, 0, 2] },
-      Logo(g.icon, 14),
-      TX(g.name, { fontSize: 10.5, fontWeight: 600, letterSpacing: 0.6, textColor: "textMuted", singleLine: true, shrink: 1, minWidth: 0 }),
-      g.cards.length > 1 ? TX(String(g.cards.length), { fontSize: 9.5, fontWeight: 600, textColor: "textMuted", background: TRACK, radius: 8, padding: [0, 5] }) : null),
-    g.cards.map((q, i) => QuotaCard(q, i, false, orderIds)));
+  if (g.cards.length === 1 && !(g.cards[0].alias || g.cards[0].user)) return QuotaCard(g.cards[0], 0, true, orderIds, true);
+  return h("Column", { key: g.provider, gap: 2, fillWidth: true },
+    h("Row", { gap: 8, alignItems: "center", padding: [2, 8] },
+      Logo(g.icon, 16),
+      TX(g.name, { fontSize: 12, fontWeight: 600, singleLine: true, shrink: 1, minWidth: 0 }),
+      g.cards.length > 1 ? TX(String(g.cards.length), { fontSize: 11, textColor: "textMuted", fontFeatures: "tnum" }) : null),
+    g.cards.map((q, i) => QuotaCard(q, i, false, orderIds, true)));
 }
 function grouped(cards) {
   const groups = [];
@@ -1283,7 +1285,7 @@ function AllowancesSection() {
   const orderIds = ok.map(quotaId);
   const bad = all.filter(q => q.error);
   return h("Column", { key: "allowances", gap: 6, fillWidth: true },
-    SectionHead(t("Allowances")),
+    SectionHead(t("Allowances"), { detail: ok.some(q => windowsOf(q).length) ? t(quotaLeft() ? "left" : "used") : "" }),
     quotas === null ? Skeleton(2) : !all.length ? Empty(t("No allowances yet")) :
       h("Column", { gap: 8, fillWidth: true }, grouped(ok).map(g => AllowanceGroup(g, orderIds))),
     hiddenCount ? h("Row", {
@@ -1293,7 +1295,7 @@ function AllowancesSection() {
       TX(t("{n} hidden", { n: hiddenCount }), { fontSize: 12, textColor: "textMuted", grow: 1 }),
       TX(t("Restore all"), { fontSize: 11.5, textColor: "accent", cursor: "pointer", onClick: clearHiddenAllowances }),
       Glyph("chev", 10, "textMuted", { transform: { rotate: showHiddenAllowances ? 0 : -90 } })) : null,
-    hiddenList.length && showHiddenAllowances ? h("Column", { key: "hidden-list", gap: 6, fillWidth: true, opacity: 0.7 }, hiddenList.map((q, i) => QuotaCard(q, i, true))) : null,
+    hiddenList.length && showHiddenAllowances ? h("Column", { key: "hidden-list", gap: 6, fillWidth: true, opacity: 0.7 }, hiddenList.map((q, i) => QuotaCard(q, i, true, null, true))) : null,
     bad.length ? h("Row", {
       key: "bad", gap: 8, padding: [7, 12], radius: 9, alignItems: "center", cursor: "pointer", fillWidth: true,
       hover: { background: "surfaceHover" }, onClick: () => { showBroken = !showBroken; $metrix.invalidate(); },
@@ -1301,16 +1303,17 @@ function AllowancesSection() {
       Glyph("alert", 13, "danger"),
       TX(t("{n} accounts can't be read", { n: bad.length }), { fontSize: 12, textColor: "textMuted", grow: 1 }),
       Glyph("chev", 10, "textMuted", { transform: { rotate: showBroken ? 0 : -90 } })) : null,
-    bad.length && showBroken ? h("Column", { key: "badlist", gap: 6, fillWidth: true }, bad.map((q, i) => QuotaCard(q, i, true))) : null);
+    bad.length && showBroken ? h("Column", { key: "badlist", gap: 6, fillWidth: true }, bad.map((q, i) => QuotaCard(q, i, true, null, true))) : null);
 }
 // ---- today's usage ----
-function UsageSection() {
-  const stat = (label, value) => h("Column", { key: label, grow: 1, basis: 0, gap: 2, padding: [8, 10], radius: 10, background: "surfaceHover", minWidth: 0 },
+function UsageSection(panel = false) {
+  const stat = (label, value) => h("Column", { key: label, grow: 1, basis: 0, gap: 2, minWidth: 0,
+    ...(panel ? { padding: [2, 8] } : { padding: [8, 10], radius: 10, background: "surfaceHover" }) },
     TX(value, { fontSize: 15, fontWeight: 600, fontFeatures: "tnum", singleLine: true }),
     TX(label, { fontSize: 10.5, textColor: "textMuted", singleLine: true }));
   const u = usage;
   return h("Column", { key: "usage", gap: 6, fillWidth: true },
-    SectionHead(t("Usage today")),
+    SectionHead(t("Usage today"), { panel }),
     !u ? Skeleton(1) : h("Row", { gap: 6, fillWidth: true },
       stat(t("Requests"), compact(u.calls)),
       stat(t("Tokens"), compact((u.input || 0) + (u.output || 0) + (u.cache_read || 0) + (u.cache_write || 0))),
@@ -1318,10 +1321,12 @@ function UsageSection() {
 }
 
 // ---- shared pieces ----
-function SectionHead(title, count) {
-  return h("Row", { gap: 6, alignItems: "center", padding: [4, 2, 0, 2] },
+function SectionHead(title, { count, detail, panel = true } = {}) {
+  return h("Row", { gap: 6, alignItems: "center", padding: panel ? [4, 8, 0, 8] : [4, 2, 0, 2], ...(detail ? { fillWidth: true } : {}) },
     TX(lang === "en" || lang === "de" ? title.toUpperCase() : title, { fontSize: 10.5, fontWeight: 600, letterSpacing: 0.7, textColor: "textMuted" }),
-    count ? TX(String(count), { fontSize: 10.5, textColor: "textMuted", fontFeatures: "tnum", opacity: 0.7 }) : null);
+    count ? TX(String(count), { fontSize: 10.5, textColor: "textMuted", fontFeatures: "tnum", opacity: 0.7 }) : null,
+    detail ? h("Spacer") : null,
+    detail ? TX(detail, { fontSize: 11, textColor: "textMuted" }) : null);
 }
 const Empty = text => h("Row", { padding: [10, 12] }, TX(text, { fontSize: 12, textColor: "textMuted" }));
 const bone = (w, hh, r) => h("Box", { width: w, height: hh, radius: r || 4, background: "surfaceHover", shrink: 0 });
@@ -1336,7 +1341,7 @@ function IconButton(name, label, onClick, spin) {
   }, Glyph(name, 14, "textMuted", spin ? { keyframes: { duration: 900, repeat: -1, ease: "linear", frames: [{ at: 0, rotate: 0 }, { at: 1, rotate: 360 }] } } : null));
 }
 function Header() {
-  return h("Row", { gap: 8, padding: [10, 10, 6, 14], alignItems: "center", fillWidth: true },
+  return h("Row", { gap: 8, padding: [8, 10, 8, 16], alignItems: "center", fillWidth: true },
     h("Icon", { svg: BIRD, width: 16, height: 16, fontSize: 16, textColor: "text", shrink: 0 }),
     TX("magpie", { fontSize: 13.5, fontWeight: 600 }),
     h("Spacer"),
@@ -1358,15 +1363,15 @@ function panelTree() {
   if (!state && error) return root(Problem());
   if (inputs.showAgents !== false) sections.push(state ? AgentsSection() : h("Column", { key: "agents", gap: 4 }, SectionHead(t("Agents")), Skeleton(2)));
   if (inputs.showAllowances !== false) sections.push(AllowancesSection());
-  if (inputs.showUsage === true) sections.push(UsageSection());
+  if (inputs.showUsage === true) sections.push(UsageSection(true));
   if (!sections.length) sections.push(Empty(t("Enable a section in dashboard settings.")));
   return root(h("Scroll", { grow: 1, minHeight: 0, fillWidth: true },
-    h("Column", { gap: 14, padding: [2, 10, 14, 10], fillWidth: true }, ErrorBanner(), sections)));
+    h("Column", { gap: 10, padding: [6, 8, 14, 8], fillWidth: true }, ErrorBanner(), sections)));
 }
 const root = body => h("Column", {
   preferredWidth: 340, preferredHeight: 560, fill: true, minHeight: 0, safeArea: true, textColor: "text",
   shortcuts: { "CmdOrCtrl+R": () => refresh() },
-}, Header(), body);
+}, Header(), h("Box", { height: 1, background: TRACK, fillWidth: true, shrink: 0 }), body);
 
 // Widgets are read-only snapshots: never put account names or credentials in them.
 function widgetSummary(family) {
