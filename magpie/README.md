@@ -30,7 +30,7 @@ metrixbar://install/magpie?registry_url=https%3A%2F%2Fraw.githubusercontent.com%
 Or import the file directly. A direct import does not receive updates.
 
 ```text
-metrixbar://install?url=https%3A%2F%2Fraw.githubusercontent.com%2Fthedavidweng%2Fmetrix-bar%2Fmain%2Fmagpie%2Fmagpie.bar&sha256=c967c567c43b7f60f205afd117aa92150c0f02e4688c9567d4c0c08129584c25
+metrixbar://install?url=https%3A%2F%2Fraw.githubusercontent.com%2Fthedavidweng%2Fmetrix-bar%2Fmain%2Fmagpie%2Fmagpie.bar&sha256=b0463eab4a83838cfe06b2a350a4b476ea0bc147c5bc0aba88e1db77d285dad2
 ```
 
 ## Set up
@@ -51,6 +51,7 @@ The dashboard reads the page's port and key from `~/.config/magpie/web-page.json
 
 | Setting            | Default          | What it does                                                                     |
 | ------------------ | ---------------- | -------------------------------------------------------------------------------- |
+| Open Magpie        | Off              | Global shortcut to open the panel for model and effort selection                 |
 | Connect To         | This computer    | magpie on this computer, or elsewhere by Magpie URL                              |
 | Local Port         | 3430             | This computer only: the port of magpie's Browser access                          |
 | Magpie URL         |                  | Elsewhere only: scheme, host and port, without the path or `?k=`                 |

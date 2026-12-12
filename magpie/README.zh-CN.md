@@ -30,7 +30,7 @@ metrixbar://install/magpie?registry_url=https%3A%2F%2Fraw.githubusercontent.com%
 也可以直接导入文件，但直接导入的看板收不到更新。
 
 ```text
-metrixbar://install?url=https%3A%2F%2Fraw.githubusercontent.com%2Fthedavidweng%2Fmetrix-bar%2Fmain%2Fmagpie%2Fmagpie.bar&sha256=c967c567c43b7f60f205afd117aa92150c0f02e4688c9567d4c0c08129584c25
+metrixbar://install?url=https%3A%2F%2Fraw.githubusercontent.com%2Fthedavidweng%2Fmetrix-bar%2Fmain%2Fmagpie%2Fmagpie.bar&sha256=b0463eab4a83838cfe06b2a350a4b476ea0bc147c5bc0aba88e1db77d285dad2
 ```
 
 ## 配置
@@ -51,6 +51,7 @@ metrixbar://install?url=https%3A%2F%2Fraw.githubusercontent.com%2Fthedavidweng%2
 
 | 设置               | 默认        | 作用                                                          |
 | ------------------ | ----------- | ------------------------------------------------------------- |
+| 打开 Magpie 面板   | 关闭        | 用全局快捷键打开面板，选择模型和推理强度                      |
 | 连接到             | 本机        | 连本机的 magpie，或按 Magpie URL 连别处的                     |
 | 本机端口           | 3430        | 仅本机：magpie 浏览器访问的端口                               |
 | Magpie 地址        |             | 仅别处：magpie 的网页地址，协议、主机和端口，不带路径和 `?k=` |
