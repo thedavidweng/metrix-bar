@@ -3,7 +3,7 @@
      notch="true"
      min-app-version="0.2.0"
      category="ai"
-     version="1.3.0"
+     version="1.4.0"
      description="Control magpie on this computer or a server from the menu bar: switch agents' models, connect agents, and watch allowances."
      license="AGPL-3.0-only"
      homepage="https://github.com/yetone/magpie"
@@ -252,6 +252,13 @@
       <option value="4" label="4" />
       <option value="6" label="6" />
     </input>
+    <input name="panelShortcut" type="shortcut" default="" label="Open Magpie">
+      <locale lang="zh-Hans" label="打开 Magpie 面板" />
+      <locale lang="zh-Hant" label="開啟 Magpie 面板" />
+      <locale lang="ja" label="Magpie を開く" />
+      <locale lang="ko" label="Magpie 열기" />
+      <locale lang="de" label="Magpie öffnen" />
+    </input>
   </inputs>
 
   <docs><![CDATA[This computer (default):
@@ -298,7 +305,7 @@ Entfernt / Server:
 2. Web-Link von magpie öffnen (http://HOST:PORT/?k=KEY).
 3. http://HOST:PORT bei „Entfernte URL“ und KEY bei „Web-Schlüssel“ eingeben.]]></locale></docs>
 
-  <script apis="shell notification localStorage"><![CDATA[
+  <script apis="shell notification localStorage shortcut"><![CDATA[
 const h = (type, props, ...children) =>
   ({ type, props: props || {}, children: children.flat().filter(c => c !== null && c !== undefined && c !== false) });
 const TX = (text, props) => h("Text", props, String(text));
@@ -1523,9 +1530,25 @@ function widgetTree(demand) {
   return { small: all.small(), medium: all.medium(), large: all.large() };
 }
 
+let panelShortcut = "";
+async function syncShortcut(next) {
+  if (next === panelShortcut) return;
+  try {
+    if (panelShortcut) await $metrix.unregisterShortcut(panelShortcut);
+    panelShortcut = "";
+    if (next) {
+      await $metrix.registerShortcut(next);
+      panelShortcut = next;
+    }
+  } catch {
+    $metrix.toast("Magpie: shortcut unavailable");
+  }
+}
+
 export default {
   async scheduled(env) {
     readInputs(env);
+    await syncShortcut(inputs.panelShortcut || "");
     await refresh();
   },
   render(env) {
@@ -1538,6 +1561,8 @@ export default {
     return view;
   },
   async event(name, payload) {
+    if (name === "shortcut" && panelShortcut) await $metrix.panel.open();
+    if (name === "lifecycle" && payload?.type === "stop") await syncShortcut("");
     if (name === "lifecycle" && payload && payload.type === "collapse" && revealed.size) { revealed.clear(); $metrix.invalidate(); }
     if (name === "lifecycle" && payload && payload.type === "expand" && Date.now() - loadedAt > 30e3) refresh();
     if (name === "outputs") $metrix.invalidate();
