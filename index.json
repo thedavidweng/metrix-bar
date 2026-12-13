@@ -8,13 +8,13 @@
       "id": "magpie",
       "name": "Magpie",
       "protocol_version": "0",
-      "version": "1.4.2",
+      "version": "1.4.3",
       "category": "ai",
       "placements": [
         "menubar"
       ],
       "open_mode": "flyout",
-      "window_style": "standard",
+      "window_style": "immersive",
       "panel": true,
       "widget": true,
       "notch": true,
@@ -48,7 +48,7 @@
         }
       ],
       "file": "magpie/magpie.bar",
-      "sha256": "b0463eab4a83838cfe06b2a350a4b476ea0bc147c5bc0aba88e1db77d285dad2"
+      "sha256": "3f97b4f8e39513a8bcabbc772fa48955ac5060c1d730035e02af20799127a3f9"
     }
   ]
 }
