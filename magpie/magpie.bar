@@ -3,7 +3,7 @@
      notch="true"
      min-app-version="0.2.0"
      category="ai"
-     version="1.4.2"
+     version="1.4.3"
      description="Control magpie on this computer or a server from the menu bar: switch agents' models, connect agents, and watch allowances."
      license="AGPL-3.0-only"
      homepage="https://github.com/yetone/magpie"
@@ -664,13 +664,16 @@ const WEEK = { en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], zh: ["周�
 const MONTH = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 let lang = "en";
 function t(key, vars) {
-  let s = (WORDS[lang] && WORDS[lang][key]) || key;
-  for (const k in vars || {}) s = s.split("{" + k + "}").join(String(vars[k]));
-  return s;
+  const s = (WORDS[lang] && WORDS[lang][key]) || key;
+  if (!vars) return s;
+  let out = s;
+  for (const k in vars) out = out.split("{" + k + "}").join(String(vars[k]));
+  return out;
 }
 
 // ---- icons ----
 const BIRD = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44"><path fill="currentColor" fill-rule="evenodd" d="M1.5 5.5C1.3 5.7 1.2 6.5 1.2 6.9C1.2 6.9 1.2 7 1.2 7.1C1.1 7.4 1.3 8 1.4 8.3C1.4 8.4 1.5 8.5 1.5 8.7C1.5 8.9 1.7 9 1.8 9.3C2.2 9.9 2.2 10 2.3 10.1C2.4 10.2 2.5 10.3 2.6 10.5C2.8 10.8 3 11.1 3.2 11.3C3.3 11.3 3.4 11.6 3.6 11.8C3.8 12 4.1 12.4 4.2 12.5C4.7 13 5.2 13.7 5.4 13.9C6 14.5 6.5 15.1 6.7 15.3C6.7 15.4 6.9 15.5 6.9 15.7C7.3 15.9 7.7 16.5 7.9 16.8C7.9 16.8 8 16.9 8 16.9C8.1 16.9 8.2 17.2 8.2 17.3C8.2 17.3 8.1 17.2 8.1 17.1C7.9 16.9 7.9 16.9 7.6 16.6C7.5 16.5 7.4 16.5 7.4 16.3C7.2 16.2 6.7 15.7 6.3 15.2C6.1 15.1 6 14.9 6 14.9C5.9 14.8 5.7 14.7 5.7 14.6C5.6 14.5 5.4 14.3 5.3 14.2C5.1 14.1 4.9 13.8 4.7 13.5C4.5 13.3 4.2 13.1 4.1 12.9C4.1 12.9 3.8 12.7 3.8 12.5C3.5 12.3 3 11.8 2.8 11.4C1.8 10.5 0.9 9.6 0.7 9.6C0.6 9.7 0.6 9.8 0.5 10C0.5 10.1 0.6 10.2 0.5 10.3C0.5 10.4 0.6 10.5 0.6 10.6C0.5 10.7 0.5 10.9 0.6 11C0.5 11.1 0.6 11.4 0.6 11.5C0.9 12.9 1.3 13.8 2.8 14.9C2.9 15.1 3.3 15.3 3.4 15.4C3.4 15.5 3.6 15.6 3.7 15.7C4.2 16 6.4 17.8 7 18.4C7.4 18.8 7.4 18.8 7.5 18.9C7.6 19 7.7 19 7.7 19.1C7.7 19.2 7.8 19.2 7.9 19.2C7.9 19.3 8.1 19.4 8.1 19.5C8.2 19.6 8.2 19.7 8.3 19.7C8.3 19.7 8.3 19.7 8.2 19.7C8.2 19.6 8.1 19.6 8 19.6C7.9 19.5 7.9 19.4 7.8 19.4C7.7 19.3 7.6 19.2 7.6 19.2C7.6 19.1 7.5 19 7.3 18.9C7.2 18.9 6.9 18.6 6.7 18.4C6.1 17.8 4.5 16.6 3.5 16C3.4 15.8 3 15.6 2.9 15.5C2.6 15.3 1.5 14.6 0.9 14.3C0.7 14.1 0.6 14.1 0.6 14.2C0.5 14.5 0.8 15.9 0.9 16.1C0.9 16.2 1 16.2 0.9 16.3C1.2 16.8 1.9 17.6 2.7 18.3C2.8 18.5 4 19.2 4.7 19.5C6.2 20.5 6.6 20.7 7.4 21.5C8.2 22.2 8.7 22.7 9.3 23.6C9.5 24.1 9.9 24.4 10.3 25.3C10.4 25.5 10.5 25.8 10.5 25.8C10.7 25.8 10.8 25.7 11 25.4C11.6 25 11.9 24.6 12.3 24.3C12.8 24 13 23.8 13 23.7C13.1 23.7 13.1 23.8 13 24C12 24.8 11 26 10.2 26.9C10.1 27.1 9.9 27.5 9.7 27.7C9.5 27.8 9.4 28 9.4 28C9.4 28 9.3 28.3 9.1 28.5C8.6 29.2 7.7 30.8 7.7 30.9C7.7 31 7.8 31 8.3 30.8C9 30.4 9.5 30.2 10.4 30C11.7 29.6 12.5 29.6 11.6 30C10.5 30.2 9.7 30.6 9.2 31.2C8.8 31.7 8.8 31.7 9.3 31.7C10.1 31.8 10.9 31.9 11.6 32.2C12.8 32.7 13.5 33.1 15.5 34.8C16.4 35.5 17.3 36.2 17.8 36.4C17.9 36.5 18.1 36.7 18.2 36.8C19.1 37.3 21.2 38.1 22.3 38.3C22.4 38.3 22.7 38.3 22.8 38.3C22.8 38.5 23 38.5 23 38.5C23.1 38.5 23.2 38.5 23.3 38.5C23.6 38.6 25.9 38.6 26.1 38.5C26.2 38.5 26.3 38.5 26.4 38.5C26.5 38.5 26.6 38.5 26.7 38.3C26.7 38.3 27 38.3 27.1 38.3C28.3 38.1 30.2 37.3 31.4 36.7C31.5 36.7 31.7 36.4 31.8 36.4C32.2 36.2 33.2 35.4 33.4 35.2C34.2 34.5 35.5 33 35.8 32.6C35.8 32.5 36 32.2 36.1 32C36.4 31.8 36.6 31.4 36.6 31.2C36.7 31.1 36.8 30.9 36.9 30.8C37.2 30.4 37.5 29.6 37.7 29.2C37.7 29.1 37.8 28.7 37.9 28.7C38.1 28.5 38.4 27.1 38.5 26.8C39 25.2 39.1 23.7 39 22.4C39 22.2 38.9 21.9 38.9 21.8C38.9 21.7 38.9 21.6 38.9 21.4C38.6 20.5 38.5 19.9 38.2 19C37.9 18.5 37.5 17.5 37.3 17.2C37 16.8 36.8 15.8 36.8 15.2C36.8 13.8 37.7 12.7 39.6 12.2C40.1 12.1 41.3 11.8 42.1 11.7C43.5 11.5 43.5 11.5 43.4 11.3C42.9 10.7 40.9 9.9 39.2 9.7C37.9 9.5 38.1 9.5 37.6 9C37 8.6 36.4 8 36 7.9C36 7.8 35.8 7.8 35.7 7.7C35.1 7.3 34.2 7 33.1 6.9C32.6 6.7 31.6 6.9 31 7C29.6 7.3 28.3 8 27.3 9.2C26.7 9.8 26.2 10.8 25.7 11.7C25.5 12.1 24.8 13.4 24.7 13.7C24.6 13.9 24.5 14.1 24.1 14.7C23.5 15.7 22.1 16.9 20.6 17.8C20.5 18 20.3 18.2 20.1 18.3C19.7 18.5 19.4 18.8 19.1 19C18.9 19.1 18.7 19.3 18.5 19.4C18 19.8 17.2 20.3 17 20.5C16.9 20.5 16.8 20.6 16.7 20.7C16.3 20.8 16.1 20.9 16 20.9C15.5 20.8 14.9 20.5 14.2 20.2C13.7 19.8 12.7 18.9 12.4 18.6C12.3 18.5 12.2 18.4 12.1 18.2C11.9 18 11.2 17.1 11 16.6C10.9 16.5 10.8 16.4 10.7 16.3C10.7 16.2 10.6 16.1 10.6 15.9C10.5 15.9 10.4 15.7 10.4 15.6C10.3 15.5 10.2 15.2 10.1 15C10 14.8 9.8 14.4 9.7 14.2C9.6 14 9.5 13.7 9.4 13.6C9.4 13.4 9.3 13.2 9.2 13C9.2 12.8 9 12.6 9 12.5C8.9 12.3 8.7 12.1 8.7 12C8.7 12 8.5 11.7 8.5 11.7C8.3 11.2 8.2 10.9 7.5 10C6.4 8.3 4.2 6.4 2.7 5.8C2 5.5 1.6 5.4 1.5 5.5ZM28.4 16.7C29.2 16.9 29.7 17.2 29.9 17.7C30.1 18.2 30 18.9 29.6 19.4C29.2 19.9 28.2 20.9 27.6 21.2C26.8 21.7 25.3 22.4 24.2 22.7C23.9 22.8 23.6 22.9 23.5 22.9C22.8 23.2 20.7 23.7 19.6 24C19 24.2 18.4 24.3 18.1 24.4C17.9 24.4 16.1 24.9 15.3 25.1C14.6 25.2 14.7 25.1 15.7 23.6C16.4 22.7 18.5 20.6 19.4 19.9C20.8 18.8 21.4 18.4 23.2 17.6C23.8 17.4 25.6 16.8 25.9 16.8C25.9 16.8 26.3 16.8 26.6 16.7C26.8 16.7 28.2 16.7 28.4 16.7ZM30.4 20.2C30.5 20.3 30.6 20.6 30.6 20.7C31.7 23.1 33.4 24.6 35.6 25.3C36.1 25.5 36.7 25.7 37.2 25.8C37.7 25.8 37.8 25.9 37.8 26.1C37.7 26.2 37.7 26.3 37.7 26.5C37.7 26.6 37.7 26.8 37.6 27C37.4 28.5 36.8 29.9 36.1 31C36.1 31.2 35.9 31.4 35.9 31.6C35.7 31.9 35.2 32.6 34.7 33.3C32.6 35.6 29.7 37.3 26.6 37.8C26.5 37.8 26.3 37.9 26.2 37.9C25.8 37.9 23.7 37.9 23.3 37.9C23.2 37.9 23 37.8 22.9 37.8C21.1 37.6 19.3 36.8 18 35.7C17.7 35.4 17 34.7 16.8 34.5C16.3 33.8 16.1 33 16.3 32.5C16.5 31.8 16.8 31.6 17.9 31.1C19.1 30.5 19.4 30.4 20.2 30C21.4 29.4 23.2 28.4 23.9 27.9C23.9 27.8 24.2 27.7 24.5 27.6C26.3 26.3 28 24.6 28.9 22.9C29.5 22.2 29.7 21.6 29.9 20.7C30.1 20 30.2 19.9 30.4 20.2Z"/></svg>`;
+const BIRD_DATA_URI = "data:image/svg+xml," + encodeURIComponent(BIRD);
 const stroke = (paths, w) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="${w || 1.5}" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
 const GLYPH = {
@@ -802,7 +805,7 @@ function loadOrder(storageKey) {
 function saveOrder(storageKey, arr) {
   try { if (typeof localStorage !== "undefined") arr.length ? localStorage.setItem(storageKey, JSON.stringify(arr)) : localStorage.removeItem(storageKey); } catch (e) {}
 }
-let customQuotaOrder = loadOrder("magpie:quotaOrder"), customAgentOrder = loadOrder("magpie:agentOrder");
+let customQuotaOrder = loadOrder("magpie:quotaOrder"), customAgentOrder = loadOrder("magpie:agentOrder"), uiRevision = 0;
 let hiddenCards = new Set(loadOrder("magpie:hiddenCards"));
 let hiddenWindows = new Set(loadOrder("magpie:hiddenWindows"));
 let hiddenAgents = new Set(loadOrder("magpie:hiddenAgents"));
@@ -812,40 +815,85 @@ const windowId = (q, w) => quotaId(q) + "|" + (w.pool || "") + "|" + (w.name || 
 const windowTitle = w => (w.pool ? String(w.pool) + " · " : "") + String(w.name || "");
 function toggleSetItem(storageKey, set, id) {
   set.has(id) ? set.delete(id) : set.add(id);
+  uiRevision++;
   saveOrder(storageKey, [...set]);
   $metrix.invalidate();
 }
 function clearHiddenAllowances() {
   hiddenCards.clear(); hiddenWindows.clear();
+  uiRevision++;
   saveOrder("magpie:hiddenCards", []); saveOrder("magpie:hiddenWindows", []);
   showHiddenAllowances = false;
   $metrix.invalidate();
 }
 function clearHiddenAgents() {
   hiddenAgents.clear();
+  uiRevision++;
   saveOrder("magpie:hiddenAgents", []);
   showHiddenAgents = false;
   $metrix.invalidate();
 }
+let renderMemo = null;
+function memoKey(memo, list) {
+  let key = "";
+  for (const item of list) {
+    let id = memo.objectIds.get(item);
+    if (id === undefined) memo.objectIds.set(item, id = ++memo.nextObjectId);
+    key += id + ".";
+  }
+  return key;
+}
+function memoObject(kind, key, compute) {
+  const memo = renderMemo;
+  if (!memo) return compute();
+  const cache = memo[kind];
+  const hit = cache.get(key);
+  if (hit) return hit;
+  const result = compute();
+  cache.set(key, result);
+  return result;
+}
+function memoizedOrder(kind, list, compute) {
+  const memo = renderMemo;
+  if (!memo) return compute();
+  const direct = memo[kind + "Direct"];
+  const hit = direct.get(list);
+  if (hit) return hit;
+  const key = memoKey(memo, list);
+  const cache = memo[kind];
+  const cached = cache.get(key);
+  if (cached) {
+    direct.set(list, cached);
+    return cached;
+  }
+  const result = compute();
+  direct.set(list, result);
+  cache.set(key, result);
+  return result;
+}
 function orderedAgentsList(list) {
-  if (!customAgentOrder.length) return list;
-  const pos = new Map(customAgentOrder.map((id, i) => [id, i]));
-  return [...list].sort((a, b) => (pos.has(a.id) ? pos.get(a.id) : 1e9) - (pos.has(b.id) ? pos.get(b.id) : 1e9));
+  return memoizedOrder("agents", list, () => {
+    if (!customAgentOrder.length) return list;
+    const pos = new Map(customAgentOrder.map((id, i) => [id, i]));
+    return [...list].sort((a, b) => (pos.has(a.id) ? pos.get(a.id) : 1e9) - (pos.has(b.id) ? pos.get(b.id) : 1e9));
+  });
 }
 function orderedQuotasList(list) {
-  const usageOrder = (state && state.settings && state.settings.usageOrder) || [];
-  const uPos = new Map(usageOrder.map((p, i) => [p, i]));
-  const cPos = new Map(customQuotaOrder.map((id, i) => [id, i]));
-  return [...list].sort((a, b) => {
-    const ca = cPos.has(quotaId(a)) ? cPos.get(quotaId(a)) : 1e9;
-    const cb = cPos.has(quotaId(b)) ? cPos.get(quotaId(b)) : 1e9;
-    if (ca !== cb) return ca - cb;
-    const cp = cPos.has(a.provider) ? cPos.get(a.provider) : 1e9;
-    const dq = cPos.has(b.provider) ? cPos.get(b.provider) : 1e9;
-    if (cp !== dq) return cp - dq;
-    const ua = uPos.has(a.provider) ? uPos.get(a.provider) : 1e9;
-    const ub = uPos.has(b.provider) ? uPos.get(b.provider) : 1e9;
-    return ua - ub;
+  return memoizedOrder("quotas", list, () => {
+    const usageOrder = (state && state.settings && state.settings.usageOrder) || [];
+    const uPos = new Map(usageOrder.map((p, i) => [p, i]));
+    const cPos = new Map(customQuotaOrder.map((id, i) => [id, i]));
+    return [...list].sort((a, b) => {
+      const ca = cPos.has(quotaId(a)) ? cPos.get(quotaId(a)) : 1e9;
+      const cb = cPos.has(quotaId(b)) ? cPos.get(quotaId(b)) : 1e9;
+      if (ca !== cb) return ca - cb;
+      const cp = cPos.has(a.provider) ? cPos.get(a.provider) : 1e9;
+      const dq = cPos.has(b.provider) ? cPos.get(b.provider) : 1e9;
+      if (cp !== dq) return cp - dq;
+      const ua = uPos.has(a.provider) ? uPos.get(a.provider) : 1e9;
+      const ub = uPos.has(b.provider) ? uPos.get(b.provider) : 1e9;
+      return ua - ub;
+    });
   });
 }
 function moveInOrder(storageKey, ids, targetId, delta) {
@@ -859,6 +907,20 @@ function moveInOrder(storageKey, ids, targetId, delta) {
   saveOrder(storageKey, cur);
   $metrix.invalidate();
   return cur;
+}
+let contextMenuCache = new WeakMap(), contextMenuCacheState = null, contextMenuCacheQuotas = null;
+function cachedContextMenu(owner, kind, build) {
+  if (contextMenuCacheState !== state || contextMenuCacheQuotas !== quotas) {
+    contextMenuCacheState = state;
+    contextMenuCacheQuotas = quotas;
+    contextMenuCache = new WeakMap();
+  }
+  const stamp = kind + "|" + lang + "|" + uiRevision;
+  const hit = contextMenuCache.get(owner);
+  if (hit && hit.stamp === stamp) return hit.menu;
+  const menu = build();
+  contextMenuCache.set(owner, { stamp, menu });
+  return menu;
 }
 function orderMenuItems(storageKey, ids, targetId, hasCustom, setCustom, resetCustom) {
   const idx = ids.indexOf(targetId);
@@ -882,7 +944,7 @@ function checkQuotaAlerts(prevLoadedAt) {
   for (const q of quotas || []) {
     if (q.error || q.asOf) continue;
     for (const w of windowsOf(q)) {
-      const k = (q.provider || "") + "|" + (q.user || "") + "|" + (w.pool || "") + "|" + (w.name || "");
+      const k = windowId(q, w);
       const used = to100(w.used), prev = prevUsed.get(k);
       prevUsed.set(k, used);
       const cycleKey = k + "@" + (w.resetsAt || "");
@@ -955,14 +1017,17 @@ async function refreshQuota(q) {
 // ---- formatting, as magpie writes it ----
 const pad = n => String(n).padStart(2, "0");
 const hhmm = d => pad(d.getHours()) + ":" + pad(d.getMinutes());
-function resetClock(at) {
-  const now = new Date();
-  if (at.toDateString() === now.toDateString()) return hhmm(at);
-  if (at - now < 6 * 864e5) return WEEK[lang][at.getDay()] + " " + hhmm(at);
+function formatShortDate(at) {
   if (lang === "zh" || lang === "zh-TW" || lang === "ja") return (at.getMonth() + 1) + "月" + at.getDate() + "日";
   if (lang === "ko") return (at.getMonth() + 1) + "월 " + at.getDate() + "일";
   if (lang === "de") return at.getDate() + "." + (at.getMonth() + 1) + ".";
   return MONTH[at.getMonth()] + " " + at.getDate();
+}
+function resetClock(at) {
+  const now = new Date();
+  if (at.toDateString() === now.toDateString()) return hhmm(at);
+  if (at - now < 6 * 864e5) return WEEK[lang][at.getDay()] + " " + hhmm(at);
+  return formatShortDate(at);
 }
 function until(ms) {
   const m = Math.max(1, Math.round(ms / 6e4)), d = Math.floor(m / 1440), hr = Math.floor(m % 1440 / 60);
@@ -989,6 +1054,7 @@ function compact(n) {
   if (n >= 1e3) return (n / 1e3).toFixed(n >= 1e5 ? 0 : 1) + "K";
   return String(n);
 }
+const totalTokens = u => (u.input || 0) + (u.output || 0) + (u.cache_read || 0) + (u.cache_write || 0);
 
 // ---- hiding accounts, as magpie's Hide accounts does: addresses and account
 // names blurred into stand-in letters of the same shape; an eye shows one
@@ -1009,8 +1075,9 @@ function standIn(s) {
   return s.replace(/[^@.]/g, c => (n = (n * 31 + c.charCodeAt(0)) >>> 0, "aeiounrstlcmdh"[n % 14]));
 }
 const bullets = s => s.replace(s.includes("@") ? /[^@.]/g : /./gu, "•");
-let nameKey = null, finder = EMAIL;
+let nameKey = null, finder = EMAIL, finderQuotas = null, finderState = null, privacyRevision = 0;
 function accountFinder() {
+  if (finderQuotas === quotas && finderState === state) return finder;
   const not = new Set(NOT_ACCOUNTS), all = new Set();
   for (const q of quotas || []) {
     for (const n of [q.provider, q.name, q.plan]) if (n) not.add(low(n));
@@ -1025,32 +1092,55 @@ function accountFinder() {
     const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     finder = names.length ? new RegExp([EMAIL.source, ...names.map(esc)].join("|"), "g") : EMAIL;
   }
+  finderQuotas = quotas;
+  finderState = state;
   return finder;
 }
-const isRevealed = (word, provider) => provider ? revealed.has(revealKey(provider, word)) : [...revealed].some(r => r.endsWith("\n" + low(word)));
+const isRevealed = (word, provider) => {
+  if (!revealed.size) return false;
+  return provider ? revealed.has(revealKey(provider, word)) : [...revealed].some(r => r.endsWith("\n" + low(word)));
+};
 // every account in a line of text, put out of sight; a name inside a longer word is no account
+let hideInCache = new Map(), hideInCacheState = null, hideInCacheQuotas = null;
 function hideIn(s, provider) {
   if (!s || !masking()) return s;
-  const re = accountFinder();
-  re.lastIndex = 0;
-  return String(s).replace(re, (m, ...rest) => {
-    const at = rest[rest.length - 2], src = rest[rest.length - 1], end = at + m.length;
-    if (isRevealed(m, provider)) return m;
-    if (!m.includes("@") && ((WORD.test(m[0]) && (WORD.test(src[at - 1] || "") || JOIN.test(src[at - 1] || "") && WORD.test(src[at - 2] || ""))) ||
-      (WORD.test(m[m.length - 1]) && (WORD.test(src[end] || "") || JOIN.test(src[end] || "") && WORD.test(src[end + 1] || ""))))) return m;
-    return bullets(m);
-  });
+  const text = String(s);
+  const mask = () => {
+    const re = accountFinder();
+    re.lastIndex = 0;
+    return text.replace(re, (m, ...rest) => {
+      const at = rest[rest.length - 2], src = rest[rest.length - 1], end = at + m.length;
+      if (isRevealed(m, provider)) return m;
+      if (!m.includes("@") && ((WORD.test(m[0]) && (WORD.test(src[at - 1] || "") || JOIN.test(src[at - 1] || "") && WORD.test(src[at - 2] || ""))) ||
+        (WORD.test(m[m.length - 1]) && (WORD.test(src[end] || "") || JOIN.test(src[end] || "") && WORD.test(src[end + 1] || ""))))) return m;
+      return bullets(m);
+    });
+  };
+  if (hideInCacheState !== state || hideInCacheQuotas !== quotas) {
+    hideInCacheState = state;
+    hideInCacheQuotas = quotas;
+    hideInCache = new Map();
+  }
+  const stamp = (inputs.hideAccounts || "auto") + "|" + masking() + "|" + privacyRevision;
+  const key = (provider || "") + "\n" + text;
+  const hit = hideInCache.get(key);
+  if (hit && hit.stamp === stamp) return hit.out;
+  const out = mask();
+  hideInCache.set(key, { stamp, out });
+  return out;
 }
 const EYE = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-8 10-8 10 8 10 8-3.5 8-10 8-10-8-10-8zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>`;
 const EYE_OFF = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A10.4 10.4 0 0 1 12 4c6.5 0 10 8 10 8a17.6 17.6 0 0 1-2.2 3.2M6.6 6.6C3.9 8.4 2 12 2 12s3.5 8 10 8a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2M2 2l20 20"/></svg>`;
 // the account's own name: blurred stand-in letters, with its eye
-function AccountName(q, who) {
+let accountNameCache = new WeakMap(), accountNameCacheState = null, accountNameCacheQuotas = null;
+function buildAccountName(q, who) {
   const isAccount = !!(q.alias || q.user);
   if (!isAccount || !masking()) return TX(who, { fontSize: 12.5, singleLine: true, shrink: 1, minWidth: 0 });
   const names = [q.user, q.alias].filter(Boolean);
   const shown = names.some(n => revealed.has(revealKey(q.provider, n)));
   const toggle = () => {
     for (const n of names) shown ? revealed.delete(revealKey(q.provider, n)) : revealed.add(revealKey(q.provider, n));
+    privacyRevision++;
     $metrix.invalidate();
   };
   return h("Row", { gap: 4, alignItems: "center", shrink: 1, minWidth: 0 },
@@ -1061,6 +1151,19 @@ function AccountName(q, who) {
       label: t(shown ? "Hide this account" : "Show this account"), tooltip: t(shown ? "Hide this account" : "Show this account"),
       hover: { background: "surfacePressed" }, onClick: toggle,
     }, h("Icon", { svg: shown ? EYE : EYE_OFF, width: 13, height: 13, fontSize: 13, textColor: "textMuted" })));
+}
+function AccountName(q, who) {
+  if (accountNameCacheState !== state || accountNameCacheQuotas !== quotas) {
+    accountNameCacheState = state;
+    accountNameCacheQuotas = quotas;
+    accountNameCache = new WeakMap();
+  }
+  const stamp = lang + "|" + (inputs.hideAccounts || "auto") + "|" + masking() + "|" + privacyRevision + "|" + who;
+  const hit = accountNameCache.get(q);
+  if (hit && hit.stamp === stamp) return hit.node;
+  const node = buildAccountName(q, who);
+  accountNameCache.set(q, { stamp, node });
+  return node;
 }
 // ---- agents ----
 const PICKS_IN = { codex: "/model", claude: "/model", opencode: "/models", pi: "/model", droid: "/model", kimi: "/model", grok: "/model", "minimax-code": "/model", dsh: "/model", crush: "ctrl+p", omp: "/model", qwen: "/model", mimocode: "/model" };
@@ -1092,28 +1195,54 @@ const TONE = { on: "success", wait: "warning", bad: "danger", off: "textMuted" }
 const fieldOf = (a, k) => (a.fields || []).find(f => f.key === k);
 const optionFor = (f, v) => (f.options || []).find(o => o.value === v);
 const optionLabel = o => o.group && o.group !== o.label ? o.label + " · " + o.group : (o.label || o.value);
+function agentModelSummary(a, model = fieldOf(a, "model")) {
+  const opt = model && optionFor(model, model.value);
+  return model ? (opt ? opt.label : model.value) || t("default") : "";
+}
 // magpie's picker lists models by where they come from: one submenu per group
-function modelMenu(f, pick) {
-  const groups = [];
+let modelMenuCache = new WeakMap(), modelMenuCacheState = null, modelMenuCacheQuotas = null;
+function buildModelMenu(f, pick) {
+  const groups = [], byName = new Map();
   for (const o of f.options) {
     const name = o.group || "";
-    let g = groups.find(x => x.name === name);
-    if (!g) groups.push(g = { name, items: [] });
+    let g = byName.get(name);
+    if (!g) {
+      groups.push(g = { name, items: [] });
+      byName.set(name, g);
+    }
     g.items.push({ label: o.label || o.value, checked: o.value === f.value, tooltip: hideIn(o.note), onClick: () => pick(o.value) });
   }
   if (groups.length === 1) return groups[0].items;
   return groups.map(g => ({ label: (g.name || t("default")) + "  " + g.items.length, checked: g.items.some(i => i.checked), items: g.items }));
 }
+function modelMenu(f, pick) {
+  if (modelMenuCacheState !== state || modelMenuCacheQuotas !== quotas) {
+    modelMenuCacheState = state;
+    modelMenuCacheQuotas = quotas;
+    modelMenuCache = new WeakMap();
+  }
+  const stamp = lang + "|" + (inputs.hideAccounts || "auto") + "|" + masking() + "|" + privacyRevision;
+  const hit = modelMenuCache.get(f);
+  if (hit && hit.stamp === stamp) return hit.menu;
+  const menu = buildModelMenu(f, pick);
+  modelMenuCache.set(f, { stamp, menu });
+  return menu;
+}
 
+function agentContextMenu(a, orderIds) {
+  return cachedContextMenu(a, "agent", () => {
+    const ctx = orderIds ? orderMenuItems("magpie:agentOrder", orderIds, a.id, customAgentOrder.length > 0, v => { customAgentOrder = v; uiRevision++; }, () => { customAgentOrder = []; uiRevision++; }) : [];
+    const isHidden = hiddenAgents.has(a.id);
+    if (ctx.length) ctx.push({ separator: true });
+    ctx.push({ label: t(isHidden ? "Show in overview" : "Hide from overview"), onClick: () => toggleSetItem("magpie:hiddenAgents", hiddenAgents, a.id) });
+    return ctx;
+  });
+}
 function AgentRow(a, orderIds) {
   const model = fieldOf(a, "model");
-  const opt = model && optionFor(model, model.value);
   const open = openAgent === a.id;
-  const summary = model ? (opt ? opt.label : model.value) || t("default") : "";
-  const ctx = orderIds ? orderMenuItems("magpie:agentOrder", orderIds, a.id, customAgentOrder.length > 0, v => { customAgentOrder = v; }, () => { customAgentOrder = []; }) : [];
-  const isHidden = hiddenAgents.has(a.id);
-  if (ctx.length) ctx.push({ separator: true });
-  ctx.push({ label: t(isHidden ? "Show in overview" : "Hide from overview"), onClick: () => toggleSetItem("magpie:hiddenAgents", hiddenAgents, a.id) });
+  const summary = agentModelSummary(a, model);
+  const ctx = agentContextMenu(a, orderIds);
   const head = h("Row", {
     key: "head:" + a.id, height: 34, gap: 8, padding: [0, 8], alignItems: "center", fillWidth: true, radius: 7, cursor: "pointer",
     hover: { background: "surfaceHover" }, pressed: { background: "surfacePressed" },
@@ -1161,6 +1290,16 @@ function AgentBody(a) {
 const FieldRow = (k, label, control) =>
   h("Row", { key: k, gap: 8, alignItems: "center", fillWidth: true },
     TX(label, { key: k + "-label", fontSize: 11, textColor: "textMuted", width: 92, singleLine: true, shrink: 0 }), control);
+function DisclosureRow({ key: keyName, padding, radius, label, fontSize = 12, expanded, onClick, alert = false, restore = null }) {
+  return h("Row", {
+    key: keyName, gap: 8, padding, radius, alignItems: "center", cursor: "pointer", fillWidth: true,
+    hover: { background: "surfaceHover" }, onClick,
+  },
+    alert ? Glyph("alert", 13, "danger") : null,
+    TX(label, { fontSize, textColor: "textMuted", grow: 1 }),
+    restore ? TX(t("Restore all"), { fontSize: 11.5, textColor: "accent", cursor: "pointer", onClick: restore }) : null,
+    Glyph("chev", 10, "textMuted", { transform: { rotate: expanded ? 0 : -90 } }));
+}
 
 function filteredAgents(list) {
   if (inputs.agentFilter === "wired") return list.filter(a => a.wired);
@@ -1183,46 +1322,87 @@ function AgentsSection() {
       padding: [6, 12], radius: 8, cursor: "pointer", hover: { background: "surfaceHover" },
       onClick: () => { showAllAgents = !showAllAgents; $metrix.invalidate(); },
     }, TX(hidden > 0 ? t("Show {n} more", { n: hidden }) : t("Show less"), { fontSize: 12, textColor: "textMuted" })) : null,
-    hiddenList.length ? h("Row", {
-      key: "hidden-agents", gap: 8, padding: [6, 12], radius: 8, alignItems: "center", cursor: "pointer", fillWidth: true,
-      hover: { background: "surfaceHover" }, onClick: () => { showHiddenAgents = !showHiddenAgents; $metrix.invalidate(); },
-    },
-      TX(t("{n} hidden", { n: hiddenList.length }), { fontSize: 11.5, textColor: "textMuted", grow: 1 }),
-      TX(t("Restore all"), { fontSize: 11.5, textColor: "accent", cursor: "pointer", onClick: clearHiddenAgents }),
-      Glyph("chev", 10, "textMuted", { transform: { rotate: showHiddenAgents ? 0 : -90 } })) : null,
+    hiddenList.length ? DisclosureRow({
+      key: "hidden-agents", padding: [6, 12], radius: 8, fontSize: 11.5,
+      label: t("{n} hidden", { n: hiddenList.length }), expanded: showHiddenAgents,
+      onClick: () => { showHiddenAgents = !showHiddenAgents; $metrix.invalidate(); }, restore: clearHiddenAgents,
+    }) : null,
     hiddenList.length && showHiddenAgents ? h("Column", { key: "hidden-agent-list", gap: 1, fillWidth: true, opacity: 0.7 }, hiddenList.map(a => AgentRow(a, null))) : null);
 }
 
 // ---- allowances, as magpie's panel cards draw them ----
 // the windows that stop the account: not a single model's tier, nor on-demand spending
-const rawWindowsOf = q => (q.windows || []).filter(w => !w.aside && !w.model && !w.trayExtra && !w.family && !w.unlimited && w.balance == null);
-const windowsOf = q => rawWindowsOf(q).filter(w => !hiddenWindows.has(windowId(q, w)));
+const rawWindowsOf = q => memoObject("rawWindows", q, () =>
+  (q.windows || []).filter(w => !w.aside && !w.model && !w.trayExtra && !w.family && !w.unlimited && w.balance == null));
+const windowsOf = q => memoObject("windows", q, () =>
+  rawWindowsOf(q).filter(w => !hiddenWindows.has(windowId(q, w))));
+function windowFact(w, key, compute) {
+  if (!renderMemo) return compute();
+  const facts = memoObject("windowFacts", w, () => ({}));
+  if (!Object.hasOwn(facts, key)) facts[key] = compute();
+  return facts[key];
+}
+const resetDate = w => windowFact(w, "resetDate", () => w.resetsAt ? new Date(w.resetsAt) : null);
+const resetClockFor = (w, at) => windowFact(w, "resetClock", () => resetClock(at));
+const shortWindowFor = w => windowFact(w, "shortWindow", () => shortWindow(w));
 const pooled = ws => new Set(ws.map(w => w.pool).filter(Boolean)).size > 1;
-function Ring(w, pools) {
+const poolPrefix = pool => String(pool).split(/[\s&]/)[0];
+let ringCache = new WeakMap(), ringCacheQuotas = null;
+function buildRing(w, pools) {
   const used = to100(w.used), p = fill(w);
   const full = used >= 90;
   const color = full ? "warning" : "text";
-  const resets = w.resetsAt ? new Date(w.resetsAt) : null;
+  const resets = resetDate(w);
   const tip = w.name + " · " + p + "% " + t(quotaLeft() ? "left" : "used") +
-    (resets ? "\n" + t("Resets {when}", { when: resets.toLocaleString() }) : "");
+    (resets ? "\n" + t("Resets {when}", { when: windowFact(w, "resetLocale", () => resets.toLocaleString()) }) : "");
   return h("Column", { key: (w.pool || "") + ":" + w.name, gap: 3, alignItems: "center", shrink: 0, tooltip: tip },
     h("Box", {
       width: 34, height: 34, radius: 17, center: true, border: [3, TRACK],
       borderConicGradient: { stops: [{ color, at: 0 }, { color, at: p / 100 }, { color: full ? "#f59e0b40" : TRACK, at: p / 100 }, { color: full ? "#f59e0b40" : TRACK, at: 1 }] },
     }, TX(p + "%", { fontSize: 9, fontWeight: 600, fontFeatures: "tnum", textColor: full ? "text" : "textMuted" })),
     pools ? h("Column", { alignItems: "center" },
-      TX(String(w.pool).split(/[\s&]/)[0], { fontSize: 9.5, textColor: "textMuted", singleLine: true, maxWidth: 44 }),
-      TX(shortWindow(w), { fontSize: 9.5, textColor: "textMuted", singleLine: true }))
-      : TX(shortWindow(w), { fontSize: 9.5, textColor: "textMuted", singleLine: true, maxWidth: 44 }));
+      TX(poolPrefix(w.pool), { fontSize: 9.5, textColor: "textMuted", singleLine: true, maxWidth: 44 }),
+      TX(shortWindowFor(w), { fontSize: 9.5, textColor: "textMuted", singleLine: true }))
+      : TX(shortWindowFor(w), { fontSize: 9.5, textColor: "textMuted", singleLine: true, maxWidth: 44 }));
+}
+function Ring(w, pools) {
+  if (ringCacheQuotas !== quotas) {
+    ringCacheQuotas = quotas;
+    ringCache = new WeakMap();
+  }
+  const stamp = lang + "|" + quotaLeft() + "|" + (pools ? "p" : "");
+  const hit = ringCache.get(w);
+  if (hit && hit.stamp === stamp) return hit.node;
+  const node = buildRing(w, pools);
+  ringCache.set(w, { stamp, node });
+  return node;
 }
 function resetSay(ws) {
   const begun = ws.filter(w => w.resetsAt && w.used > 0);
   if (!begun.length) return ws.some(w => w.used > 0) ? "" : t("Not used yet");
+  const manyPools = pooled(ws), now = Date.now();
   return begun.map((w, i) => {
-    const at = new Date(w.resetsAt);
-    if (at <= Date.now()) return t("Reset time passed");
-    return i ? (w.pool && pooled(ws) ? String(w.pool).split(/[\s&]/)[0] + " " : "") + shortWindow(w) + " " + resetClock(at) : t("Resets {when}", { when: resetClock(at) });
+    const at = resetDate(w);
+    if (at <= now) return t("Reset time passed");
+    const when = resetClockFor(w, at);
+    return i ? (w.pool && manyPools ? poolPrefix(w.pool) + " " : "") + shortWindowFor(w) + " " + when : t("Resets {when}", { when });
   }).join(" · ");
+}
+function quotaContextMenu(q, orderIds, rawAll) {
+  return cachedContextMenu(q, "quota", () => {
+    const orderMenu = orderIds ? orderMenuItems("magpie:quotaOrder", orderIds, quotaId(q), customQuotaOrder.length > 0, v => { customQuotaOrder = v; uiRevision++; }, () => { customQuotaOrder = []; uiRevision++; }) : [];
+    const cardHidden = hiddenCards.has(quotaId(q));
+    const ctx = [{ label: t("Refresh this allowance"), onClick: () => refreshQuota(q) }];
+    if (orderMenu.length) ctx.push({ separator: true }, ...orderMenu);
+    if (!q.error) {
+      ctx.push({ separator: true }, { label: t(cardHidden ? "Show in overview" : "Hide from overview"), onClick: () => toggleSetItem("magpie:hiddenCards", hiddenCards, quotaId(q)) });
+      for (const w of rawAll) {
+        const wid = windowId(q, w), isW = hiddenWindows.has(wid);
+        ctx.push({ label: t(isW ? "Show {name}" : "Hide {name}", { name: windowTitle(w) }), onClick: () => toggleSetItem("magpie:hiddenWindows", hiddenWindows, wid) });
+      }
+    }
+    return ctx;
+  });
 }
 function QuotaCard(q, i, logo, orderIds, panel = false) {
   const who = q.alias || q.user || q.name;
@@ -1240,17 +1420,7 @@ function QuotaCard(q, i, logo, orderIds, panel = false) {
     else right = TX(q.balance, { fontSize: 13, fontWeight: 600, fontFeatures: "tnum", shrink: 0 });
   }
   const tip = hideIn([q.name, q.alias, q.user, q.plan, q.balance && t("Balance") + " " + q.balance].filter(Boolean).join(" · ") + (q.error ? "\n" + q.error : ""), q.provider);
-  const orderMenu = orderIds ? orderMenuItems("magpie:quotaOrder", orderIds, quotaId(q), customQuotaOrder.length > 0, v => { customQuotaOrder = v; }, () => { customQuotaOrder = []; }) : [];
-  const cardHidden = hiddenCards.has(quotaId(q));
-  const ctx = [{ label: t("Refresh this allowance"), onClick: () => refreshQuota(q) }];
-  if (orderMenu.length) ctx.push({ separator: true }, ...orderMenu);
-  if (!q.error) {
-    ctx.push({ separator: true }, { label: t(cardHidden ? "Show in overview" : "Hide from overview"), onClick: () => toggleSetItem("magpie:hiddenCards", hiddenCards, quotaId(q)) });
-    for (const w of rawAll) {
-      const wid = windowId(q, w), isW = hiddenWindows.has(wid);
-      ctx.push({ label: t(isW ? "Show {name}" : "Hide {name}", { name: windowTitle(w) }), onClick: () => toggleSetItem("magpie:hiddenWindows", hiddenWindows, wid) });
-    }
-  }
+  const ctx = quotaContextMenu(q, orderIds, rawAll);
   return h("Row", {
     key: q.provider + ":" + (q.user || "") + ":" + i, gap: 10, alignItems: "center", fillWidth: true,
     ...(panel ? { padding: [5, 8, 5, logo || ws.length > 2 ? 8 : 32], radius: 7, hover: { background: "surfaceHover" } }
@@ -1275,10 +1445,13 @@ function AllowanceGroup(g, orderIds) {
     g.cards.map((q, i) => QuotaCard(q, i, false, orderIds, true)));
 }
 function grouped(cards) {
-  const groups = [];
+  const groups = [], byProvider = new Map();
   for (const q of cards) {
-    let g = groups.find(x => x.provider === q.provider);
-    if (!g) groups.push(g = { provider: q.provider, name: q.name, icon: q.icon, cards: [] });
+    let g = byProvider.get(q.provider);
+    if (!g) {
+      groups.push(g = { provider: q.provider, name: q.name, icon: q.icon, cards: [] });
+      byProvider.set(q.provider, g);
+    }
     g.cards.push(q);
   }
   return groups;
@@ -1295,25 +1468,22 @@ function AllowancesSection() {
     SectionHead(t("Allowances"), { detail: ok.some(q => windowsOf(q).length) ? t(quotaLeft() ? "left" : "used") : "" }),
     quotas === null ? Skeleton(2) : !all.length ? Empty(t("No allowances yet")) :
       h("Column", { gap: 8, fillWidth: true }, grouped(ok).map(g => AllowanceGroup(g, orderIds))),
-    hiddenCount ? h("Row", {
-      key: "hidden-allowances", gap: 8, padding: [7, 12], radius: 9, alignItems: "center", cursor: "pointer", fillWidth: true,
-      hover: { background: "surfaceHover" }, onClick: () => { showHiddenAllowances = !showHiddenAllowances; $metrix.invalidate(); },
-    },
-      TX(t("{n} hidden", { n: hiddenCount }), { fontSize: 12, textColor: "textMuted", grow: 1 }),
-      TX(t("Restore all"), { fontSize: 11.5, textColor: "accent", cursor: "pointer", onClick: clearHiddenAllowances }),
-      Glyph("chev", 10, "textMuted", { transform: { rotate: showHiddenAllowances ? 0 : -90 } })) : null,
+    hiddenCount ? DisclosureRow({
+      key: "hidden-allowances", padding: [7, 12], radius: 9,
+      label: t("{n} hidden", { n: hiddenCount }), expanded: showHiddenAllowances,
+      onClick: () => { showHiddenAllowances = !showHiddenAllowances; $metrix.invalidate(); }, restore: clearHiddenAllowances,
+    }) : null,
     hiddenList.length && showHiddenAllowances ? h("Column", { key: "hidden-list", gap: 6, fillWidth: true, opacity: 0.7 }, hiddenList.map((q, i) => QuotaCard(q, i, true, null, true))) : null,
-    bad.length ? h("Row", {
-      key: "bad", gap: 8, padding: [7, 12], radius: 9, alignItems: "center", cursor: "pointer", fillWidth: true,
-      hover: { background: "surfaceHover" }, onClick: () => { showBroken = !showBroken; $metrix.invalidate(); },
-    },
-      Glyph("alert", 13, "danger"),
-      TX(t("{n} accounts can't be read", { n: bad.length }), { fontSize: 12, textColor: "textMuted", grow: 1 }),
-      Glyph("chev", 10, "textMuted", { transform: { rotate: showBroken ? 0 : -90 } })) : null,
+    bad.length ? DisclosureRow({
+      key: "bad", padding: [7, 12], radius: 9, alert: true,
+      label: t("{n} accounts can't be read", { n: bad.length }), expanded: showBroken,
+      onClick: () => { showBroken = !showBroken; $metrix.invalidate(); },
+    }) : null,
     bad.length && showBroken ? h("Column", { key: "badlist", gap: 6, fillWidth: true }, bad.map((q, i) => QuotaCard(q, i, true, null, true))) : null);
 }
 // ---- today's usage ----
-function UsageSection(panel = false) {
+let usageSectionCache = new Map(), usageSectionCacheUsage = null;
+function buildUsageSection(panel) {
   const stat = (label, value) => h("Column", { key: label, grow: 1, basis: 0, gap: 2, minWidth: 0,
     ...(panel ? { padding: [2, 8] } : { padding: [8, 10], radius: 10, background: "surfaceHover" }) },
     TX(value, { fontSize: 15, fontWeight: 600, fontFeatures: "tnum", singleLine: true }),
@@ -1323,8 +1493,20 @@ function UsageSection(panel = false) {
     SectionHead(t("Usage today"), { panel }),
     !u ? Skeleton(1) : h("Row", { gap: 6, fillWidth: true },
       stat(t("Requests"), compact(u.calls)),
-      stat(t("Tokens"), compact((u.input || 0) + (u.output || 0) + (u.cache_read || 0) + (u.cache_write || 0))),
+      stat(t("Tokens"), compact(totalTokens(u))),
       stat(t("Cost"), money(u.cost))));
+}
+function UsageSection(panel = false) {
+  if (usageSectionCacheUsage !== usage) {
+    usageSectionCacheUsage = usage;
+    usageSectionCache = new Map();
+  }
+  const key = (panel ? "panel" : "inline") + "|" + lang;
+  const hit = usageSectionCache.get(key);
+  if (hit) return hit;
+  const node = buildUsageSection(panel);
+  usageSectionCache.set(key, node);
+  return node;
 }
 
 // ---- shared pieces ----
@@ -1397,8 +1579,8 @@ function widgetSummary(family) {
       const value = fill(w), used = to100(w.used);
       const color = used >= 90 ? "warning" : "accent";
       const ring = family === "large" ? 56 : 42;
-      const reset = w.resetsAt ? new Date(w.resetsAt) : null;
-      const label = shortWindow(w);
+      const reset = resetDate(w);
+      const label = shortWindowFor(w);
       return h("Column", { gap: 4, alignItems: "center" },
         h("Chart", { type: "pie", width: ring, height: ring, innerRadius: 0.7,
           data: [{ value, color }, { value: 100 - value, color: "#8080803d" }] }),
@@ -1408,32 +1590,33 @@ function widgetSummary(family) {
     })), h("Spacer"));
 }
 function widgetDate(at) {
-  const date = lang === "zh" || lang === "zh-TW" || lang === "ja" ? (at.getMonth() + 1) + "月" + at.getDate() + "日"
-    : lang === "ko" ? (at.getMonth() + 1) + "월 " + at.getDate() + "일"
-    : lang === "de" ? at.getDate() + "." + (at.getMonth() + 1) + "."
-    : MONTH[at.getMonth()] + " " + at.getDate();
-  return date + " " + hhmm(at);
+  return formatShortDate(at) + " " + hhmm(at);
 }
 
 // ---- the menu bar, as magpie's own reads: "14% · 0%" per card ----
 function trayCards() {
+  if (renderMemo && renderMemo.trayCards) return renderMemo.trayCards;
   const all = orderedQuotasList((quotas || []).filter(q => !hiddenCards.has(quotaId(q))));
   const ids = (state && state.settings && state.settings.trayUsages) || [];
   const named = ids.map(id => all.find(q => quotaId(q) === id)).filter(Boolean);
-  if (named.length) return named;
   const first = all.find(q => !q.error && !q.asOf && windowsOf(q).length);
-  return first ? [first] : [];
+  const cards = named.length ? named : first ? [first] : [];
+  if (renderMemo) renderMemo.trayCards = cards;
+  return cards;
 }
 function trayMenu() {
   const items = [
     { label: t("Refresh"), shortcut: "CmdOrCtrl+R", onClick: () => refresh() },
     { label: t("Open magpie"), onClick: openWeb, disabled: !host || !key },
   ];
-  const wired = ((state && state.agents) || []).filter(a => a.wired && fieldOf(a, "model") && (fieldOf(a, "model").options || []).length);
+  const wired = [];
+  for (const a of (state && state.agents) || []) {
+    const model = fieldOf(a, "model");
+    if (a.wired && model && (model.options || []).length) wired.push([a, model]);
+  }
   if (wired.length) {
     items.push({ separator: true });
-    for (const a of wired.slice(0, 6)) {
-      const model = fieldOf(a, "model");
+    for (const [a, model] of wired.slice(0, 6)) {
       const cur = optionFor(model, model.value);
       items.push({
         label: a.name + (cur ? " · " + (cur.label || cur.value) : ""),
@@ -1447,21 +1630,21 @@ function trayMenu() {
 function trayTree() {
   const word = t(quotaLeft() ? "left" : "used");
   const cards = trayCards();
-  const labels = [], tips = [];
+  const labels = [], tips = [], now = Date.now();
   for (const q of cards) {
     const ws = windowsOf(q);
     labels.push(ws.slice(0, 2).map(w => fill(w) + "%").join(" · "));
     tips.push(q.name + (q.user ? " · " + hideIn(q.user, q.provider) : "") + "\n" + ws.map(w => {
-      const at = w.resetsAt ? new Date(w.resetsAt) : null;
-      return w.name + " " + fill(w) + "% " + word + (at && at > Date.now() ? " · " + t("resets in {in}", { in: until(at - Date.now()) }) : "");
+      const at = resetDate(w);
+      return w.name + " " + fill(w) + "% " + word + (at && at > now ? " · " + t("resets in {in}", { in: until(at - now) }) : "");
     }).join("\n"));
   }
   if (labels.length) lastTitle = labels.join(" | ");
   const usageTitle = usage ? money(usage.cost) : "";
   const title = inputs.tray === "icon" ? "" : inputs.tray === "usage" ? (usageTitle || lastTitle) : lastTitle;
-  const usageTip = usage ? t("Usage today") + "\n" + t("Requests") + " " + compact(usage.calls) + " · " + t("Tokens") + " " + compact((usage.input || 0) + (usage.output || 0) + (usage.cache_read || 0) + (usage.cache_write || 0)) + " · " + money(usage.cost) : "";
+  const usageTip = usage ? t("Usage today") + "\n" + t("Requests") + " " + compact(usage.calls) + " · " + t("Tokens") + " " + compact(totalTokens(usage)) + " · " + money(usage.cost) : "";
   return {
-    icon: "data:image/svg+xml," + encodeURIComponent(BIRD),
+    icon: BIRD_DATA_URI,
     iconTemplate: true,
     title,
     error,
@@ -1499,9 +1682,7 @@ function notchTree() {
     }
     if (wantAgents && shownAgents.length) {
       body.push(h("Column", { gap: 3, fillWidth: true }, shownAgents.map(a => {
-        const m = fieldOf(a, "model");
-        const opt = m && optionFor(m, m.value);
-        const ctx = orderMenuItems("magpie:agentOrder", agentOrderIds, a.id, customAgentOrder.length > 0, v => { customAgentOrder = v; }, () => { customAgentOrder = []; });
+        const ctx = agentContextMenu(a, agentOrderIds);
         return h("Row", {
           gap: 8, padding: [5, 8], radius: 7, background: "surfaceHover", alignItems: "center", fillWidth: true,
           contextMenu: ctx.length ? ctx : undefined,
@@ -1509,7 +1690,7 @@ function notchTree() {
           Logo(a.icon, 14),
           TX(a.name, { fontSize: 12, fontWeight: 500, singleLine: true }),
           h("Spacer"),
-          TX(m ? (opt ? opt.label : m.value) || t("default") : "", { fontSize: 11, textColor: "textMuted", singleLine: true, shrink: 1, minWidth: 0 }));
+          TX(agentModelSummary(a), { fontSize: 11, textColor: "textMuted", singleLine: true, shrink: 1, minWidth: 0 }));
       })));
     }
   }
@@ -1559,17 +1740,27 @@ export default {
   },
   render(env) {
     readInputs(env);
-    const demand = typeof $metrix.outputs === "function" ? $metrix.outputs() : null;
-    const view = { tray: trayTree() };
-    if (!demand || demand.panel !== false) view.panel = panelTree();
-    view.widget = widgetTree(demand);
-    if (canNotch && (!demand || demand.notch)) view.notch = notchTree();
-    return view;
+    renderMemo = {
+      quotas: new Map(), quotasDirect: new WeakMap(),
+      agents: new Map(), agentsDirect: new WeakMap(),
+      objectIds: new WeakMap(), nextObjectId: 0, trayCards: null,
+      rawWindows: new WeakMap(), windows: new WeakMap(), windowFacts: new WeakMap(), hideIn: new Map(),
+    };
+    try {
+      const demand = typeof $metrix.outputs === "function" ? $metrix.outputs() : null;
+      const view = { tray: trayTree() };
+      if (!demand || demand.panel !== false) view.panel = panelTree();
+      view.widget = widgetTree(demand);
+      if (canNotch && (!demand || demand.notch)) view.notch = notchTree();
+      return view;
+    } finally {
+      renderMemo = null;
+    }
   },
   async event(name, payload) {
     if (name === "shortcut" && panelShortcut) await $metrix.panel.open();
     if (name === "lifecycle" && payload?.type === "stop") await syncShortcut("");
-    if (name === "lifecycle" && payload && payload.type === "collapse" && revealed.size) { revealed.clear(); $metrix.invalidate(); }
+    if (name === "lifecycle" && payload && payload.type === "collapse" && revealed.size) { revealed.clear(); privacyRevision++; $metrix.invalidate(); }
     if (name === "lifecycle" && payload && payload.type === "expand" && Date.now() - loadedAt > 30e3) refresh();
     if (name === "outputs") $metrix.invalidate();
     if (name === "system" && payload && payload.type === "notification.click") refresh();
