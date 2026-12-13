@@ -24,12 +24,6 @@ jobs:
         with:
           node-version: lts/*
       - name: Test Magpie
-        run: node --test tests/magpie.test.mjs
-      - name: Rebuild index.json with the official builder
-        env:
-          BUILDER_SHA256: 3761710e275b80f388722581c030a317f7f40cd143222d9379e8aa807c9909a5
-        run: |
-          curl -fsS https://metrix.bar/dashboards/build.js -o "$RUNNER_TEMP/build.js"
-          echo "$BUILDER_SHA256  $RUNNER_TEMP/build.js" | sha256sum -c -
-          node "$RUNNER_TEMP/build.js" --input . --output "$RUNNER_TEMP/out" --id thedavidweng --name "David Weng's Dashboards"
-          diff -u "$RUNNER_TEMP/out/index.json" index.json
+        run: node --test tests/*.test.mjs
+      - name: Check registry outputs
+        run: node scripts/sync-registry.mjs --check
