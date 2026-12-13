@@ -56,19 +56,17 @@ function dashboardShaForDirectInstall(encodedUrl, registry) {
 
 async function isLegacyBuilderDefaultDrift(currentText, generatedText) {
   try {
-    const current = JSON.parse(currentText);
     const generated = JSON.parse(generatedText);
-    for (const [index, dashboard] of generated.dashboards.entries()) {
-      const committed = current.dashboards[index];
-      if (!committed || dashboard.window_style !== "immersive" || committed.window_style !== "standard") continue;
+    for (const dashboard of generated.dashboards) {
+      if (dashboard.window_style !== "immersive") return false;
       const barPath = path.resolve(root, dashboard.file);
-      if (!barPath.startsWith(root + path.sep)) continue;
+      if (!barPath.startsWith(root + path.sep)) return false;
       const barSource = await readFile(barPath, "utf8");
       const rootTag = barSource.match(/^\s*<bar\b[\s\S]*?>/);
-      if (!rootTag || /\swindow-style\s*=/.test(rootTag[0])) continue;
-      dashboard.window_style = committed.window_style;
+      if (!rootTag || /\swindow-style\s*=/.test(rootTag[0])) return false;
     }
-    return JSON.stringify(current) === JSON.stringify(generated);
+    const legacyGeneratedText = generatedText.replaceAll('"window_style": "immersive"', '"window_style": "standard"');
+    return legacyGeneratedText === currentText;
   } catch {
     return false;
   }
