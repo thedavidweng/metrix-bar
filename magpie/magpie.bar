@@ -916,10 +916,12 @@ function cachedContextMenu(owner, kind, build) {
     contextMenuCache = new WeakMap();
   }
   const stamp = kind + "|" + lang + "|" + uiRevision;
-  const hit = contextMenuCache.get(owner);
-  if (hit && hit.stamp === stamp) return hit.menu;
+  let entries = contextMenuCache.get(owner);
+  if (!entries) contextMenuCache.set(owner, entries = new Map());
+  const hit = entries.get(stamp);
+  if (hit) return hit;
   const menu = build();
-  contextMenuCache.set(owner, { stamp, menu });
+  entries.set(stamp, menu);
   return menu;
 }
 function orderMenuItems(storageKey, ids, targetId, hasCustom, setCustom, resetCustom) {
@@ -1229,8 +1231,8 @@ function modelMenu(f, pick) {
   return menu;
 }
 
-function agentContextMenu(a, orderIds) {
-  return cachedContextMenu(a, "agent", () => {
+function agentContextMenu(a, orderIds, scope) {
+  return cachedContextMenu(a, "agent:" + scope, () => {
     const ctx = orderIds ? orderMenuItems("magpie:agentOrder", orderIds, a.id, customAgentOrder.length > 0, v => { customAgentOrder = v; uiRevision++; }, () => { customAgentOrder = []; uiRevision++; }) : [];
     const isHidden = hiddenAgents.has(a.id);
     if (ctx.length) ctx.push({ separator: true });
@@ -1242,7 +1244,7 @@ function AgentRow(a, orderIds) {
   const model = fieldOf(a, "model");
   const open = openAgent === a.id;
   const summary = agentModelSummary(a, model);
-  const ctx = agentContextMenu(a, orderIds);
+  const ctx = agentContextMenu(a, orderIds, "panel");
   const head = h("Row", {
     key: "head:" + a.id, height: 34, gap: 8, padding: [0, 8], alignItems: "center", fillWidth: true, radius: 7, cursor: "pointer",
     hover: { background: "surfaceHover" }, pressed: { background: "surfacePressed" },
@@ -1388,8 +1390,8 @@ function resetSay(ws) {
     return i ? (w.pool && manyPools ? poolPrefix(w.pool) + " " : "") + shortWindowFor(w) + " " + when : t("Resets {when}", { when });
   }).join(" · ");
 }
-function quotaContextMenu(q, orderIds, rawAll) {
-  return cachedContextMenu(q, "quota", () => {
+function quotaContextMenu(q, orderIds, rawAll, scope) {
+  return cachedContextMenu(q, "quota:" + scope, () => {
     const orderMenu = orderIds ? orderMenuItems("magpie:quotaOrder", orderIds, quotaId(q), customQuotaOrder.length > 0, v => { customQuotaOrder = v; uiRevision++; }, () => { customQuotaOrder = []; uiRevision++; }) : [];
     const cardHidden = hiddenCards.has(quotaId(q));
     const ctx = [{ label: t("Refresh this allowance"), onClick: () => refreshQuota(q) }];
@@ -1420,7 +1422,7 @@ function QuotaCard(q, i, logo, orderIds, panel = false) {
     else right = TX(q.balance, { fontSize: 13, fontWeight: 600, fontFeatures: "tnum", shrink: 0 });
   }
   const tip = hideIn([q.name, q.alias, q.user, q.plan, q.balance && t("Balance") + " " + q.balance].filter(Boolean).join(" · ") + (q.error ? "\n" + q.error : ""), q.provider);
-  const ctx = quotaContextMenu(q, orderIds, rawAll);
+  const ctx = quotaContextMenu(q, orderIds, rawAll, panel ? "panel" : "notch");
   return h("Row", {
     key: q.provider + ":" + (q.user || "") + ":" + i, gap: 10, alignItems: "center", fillWidth: true,
     ...(panel ? { padding: [5, 8, 5, logo || ws.length > 2 ? 8 : 32], radius: 7, hover: { background: "surfaceHover" } }
@@ -1682,7 +1684,7 @@ function notchTree() {
     }
     if (wantAgents && shownAgents.length) {
       body.push(h("Column", { gap: 3, fillWidth: true }, shownAgents.map(a => {
-        const ctx = agentContextMenu(a, agentOrderIds);
+        const ctx = agentContextMenu(a, agentOrderIds, "notch");
         return h("Row", {
           gap: 8, padding: [5, 8], radius: 7, background: "surfaceHover", alignItems: "center", fillWidth: true,
           contextMenu: ctx.length ? ctx : undefined,
