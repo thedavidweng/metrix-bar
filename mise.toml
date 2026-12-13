@@ -1,14 +1,20 @@
 [tools]
 node = "lts"
 hk = "2.11.0"
-"aqua:jdx/jactionlint" = "2.6.0"
+"aqua:jdx/jactionlint" = "2.7.0"
 zizmor = "1.31.1"
 
 [hooks]
 postinstall = "hk install --mise"
 
 [tasks.test]
-run = "node --test tests/magpie.test.mjs"
+run = "node --test tests/*.test.mjs"
+
+[tasks.sync-registry]
+run = "node scripts/sync-registry.mjs"
+
+[tasks.bench]
+run = "node scripts/bench-render.mjs"
 
 [tasks.lint-workflows]
 run = """
