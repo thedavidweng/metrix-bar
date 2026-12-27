@@ -3,7 +3,7 @@
      notch="true"
      min-app-version="0.2.0"
      category="ai"
-     version="1.4.3"
+     version="1.4.4"
      description="Control magpie on this computer or a server from the menu bar: switch agents' models, connect agents, and watch allowances."
      license="AGPL-3.0-only"
      homepage="https://github.com/yetone/magpie"
@@ -1318,7 +1318,7 @@ function AgentsSection() {
   const shown = fold ? wired.concat(rest.filter(a => a.id === openAgent)) : list;
   const hidden = list.length - shown.length;
   return h("Column", { key: "agents", gap: 4, fillWidth: true },
-    SectionHead(t("Agents"), { count: list.length }),
+    SectionHead(t("Agents")),
     list.length ? h("Column", { gap: 1, fillWidth: true }, shown.map(a => AgentRow(a, orderIds))) : Empty(t("No agents found")),
     hidden > 0 || showAllAgents && list.length > 6 ? h("Row", {
       padding: [6, 12], radius: 8, cursor: "pointer", hover: { background: "surfaceHover" },
@@ -1442,8 +1442,7 @@ function AllowanceGroup(g, orderIds) {
   return h("Column", { key: g.provider, gap: 2, fillWidth: true },
     h("Row", { gap: 8, alignItems: "center", padding: [2, 8] },
       Logo(g.icon, 16),
-      TX(g.name, { fontSize: 12, fontWeight: 600, singleLine: true, shrink: 1, minWidth: 0 }),
-      g.cards.length > 1 ? TX(String(g.cards.length), { fontSize: 11, textColor: "textMuted", fontFeatures: "tnum" }) : null),
+      TX(g.name, { fontSize: 12, fontWeight: 600, singleLine: true, shrink: 1, minWidth: 0 })),
     g.cards.map((q, i) => QuotaCard(q, i, false, orderIds, true)));
 }
 function grouped(cards) {
@@ -1512,10 +1511,9 @@ function UsageSection(panel = false) {
 }
 
 // ---- shared pieces ----
-function SectionHead(title, { count, detail, panel = true } = {}) {
+function SectionHead(title, { detail, panel = true } = {}) {
   return h("Row", { gap: 6, alignItems: "center", padding: panel ? [4, 8, 0, 8] : [4, 2, 0, 2], ...(detail ? { fillWidth: true } : {}) },
     TX(lang === "en" || lang === "de" ? title.toUpperCase() : title, { fontSize: 10.5, fontWeight: 600, letterSpacing: 0.7, textColor: "textMuted" }),
-    count ? TX(String(count), { fontSize: 10.5, textColor: "textMuted", fontFeatures: "tnum", opacity: 0.7 }) : null,
     detail ? h("Spacer") : null,
     detail ? TX(detail, { fontSize: 11, textColor: "textMuted" }) : null);
 }
@@ -1674,7 +1672,7 @@ function notchTree() {
   if (error) {
     body.push(ErrorBanner());
   } else if (!state && !quotas) {
-    body.push(TX(t("Loading allowances…"), { fontSize: 12, textColor: "textMuted" }));
+    body.push(Skeleton(2));
   } else {
     if (wantAllowances && shownCards.length) {
       body.push(h("Column", { gap: 4, fillWidth: true }, shownCards.map((q, i) => QuotaCard(q, i, true, orderIds))));
