@@ -129,7 +129,7 @@ test('quota alerts notify once per cycle and notify after reset', () => {
     checkQuotaAlerts(3);
   `, context);
   assert.deepEqual(notifications.map(n => n.tag.split(':')[0]), ['magpie-low', 'magpie-reset', 'magpie-low']);
-  assert.deepEqual(notifications.map(n => n.body), ['Quota low: 95% used', 'Quota reset', 'Quota low: 92% used']);
+  assert.deepEqual(notifications.map(n => n.body), ['Quota nearly used up: 95% used', 'Quota reset', 'Quota nearly used up: 92% used']);
 });
 
 test('resetClock and widgetDate format all locales', async () => {

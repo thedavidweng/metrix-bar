@@ -8,7 +8,7 @@
       "id": "magpie",
       "name": "Magpie",
       "protocol_version": "0",
-      "version": "1.4.3",
+      "version": "1.4.4",
       "category": "ai",
       "placements": [
         "menubar"
@@ -48,7 +48,7 @@
         }
       ],
       "file": "magpie/magpie.bar",
-      "sha256": "3f97b4f8e39513a8bcabbc772fa48955ac5060c1d730035e02af20799127a3f9"
+      "sha256": "2ba6a144f247718e68b804831b243aca0f7d0821621464005f67245ed6ebcdb7"
     }
   ]
 }

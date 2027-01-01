@@ -3,7 +3,7 @@
      notch="true"
      min-app-version="0.2.0"
      category="ai"
-     version="1.4.3"
+     version="1.4.4"
      description="Control magpie on this computer or a server from the menu bar: switch agents' models, connect agents, and watch allowances."
      license="AGPL-3.0-only"
      homepage="https://github.com/yetone/magpie"
@@ -368,7 +368,7 @@ const WORDS = {
     "Show this account": "显示这个账号",
     "Hide this account": "重新给这个账号打码",
     "Quota low: {pct}% left": "额度偏低：剩余 {pct}%",
-    "Quota low: {pct}% used": "额度偏高：已用 {pct}%",
+    "Quota nearly used up: {pct}% used": "额度快用完：已用 {pct}%",
     "Quota reset": "额度已重置",
     "Pin to top": "置顶",
     "Move up": "上移",
@@ -437,7 +437,7 @@ const WORDS = {
     "Show this account": "顯示這個帳號",
     "Hide this account": "重新給這個帳號打碼",
     "Quota low: {pct}% left": "額度偏低：剩餘 {pct}%",
-    "Quota low: {pct}% used": "額度偏高：已用 {pct}%",
+    "Quota nearly used up: {pct}% used": "額度快用完：已用 {pct}%",
     "Quota reset": "額度已重置",
     "Pin to top": "置頂",
     "Move up": "上移",
@@ -506,7 +506,7 @@ const WORDS = {
     "Show this account": "このアカウントを表示",
     "Hide this account": "このアカウントを再び隠す",
     "Quota low: {pct}% left": "残量低下：残り {pct}%",
-    "Quota low: {pct}% used": "使用率上昇：{pct}% 使用済み",
+    "Quota nearly used up: {pct}% used": "使用率上昇：{pct}% 使用済み",
     "Quota reset": "利用枠がリセットされました",
     "Pin to top": "先頭に固定",
     "Move up": "上へ移動",
@@ -575,7 +575,7 @@ const WORDS = {
     "Show this account": "이 계정 표시",
     "Hide this account": "이 계정 다시 숨기기",
     "Quota low: {pct}% left": "한도 부족: {pct}% 남음",
-    "Quota low: {pct}% used": "한도 주의: {pct}% 사용",
+    "Quota nearly used up: {pct}% used": "한도 주의: {pct}% 사용",
     "Quota reset": "사용 한도가 초기화됨",
     "Pin to top": "맨 위로 고정",
     "Move up": "위로 이동",
@@ -644,7 +644,7 @@ const WORDS = {
     "Show this account": "Dieses Konto zeigen",
     "Hide this account": "Dieses Konto wieder verbergen",
     "Quota low: {pct}% left": "Kontingent niedrig: {pct}% übrig",
-    "Quota low: {pct}% used": "Kontingent hoch: {pct}% verbraucht",
+    "Quota nearly used up: {pct}% used": "Kontingent fast aufgebraucht: {pct}% verbraucht",
     "Quota reset": "Kontingent zurückgesetzt",
     "Pin to top": "Ganz nach oben",
     "Move up": "Nach oben",
@@ -953,7 +953,7 @@ function checkQuotaAlerts(prevLoadedAt) {
       if (used >= 90 && !alertedLow.has(cycleKey)) {
         alertedLow.add(cycleKey);
         const pct = fill(w);
-        const body = quotaLeft() ? t("Quota low: {pct}% left", { pct }) : t("Quota low: {pct}% used", { pct });
+        const body = quotaLeft() ? t("Quota low: {pct}% left", { pct }) : t("Quota nearly used up: {pct}% used", { pct });
         try { new Notification(q.name + " · " + w.name, { body, tag: "magpie-low:" + k }); } catch (e) {}
       } else if (prev !== undefined && prev >= 50 && used < 10) {
         try { new Notification(q.name + " · " + w.name, { body: t("Quota reset"), tag: "magpie-reset:" + k }); } catch (e) {}
